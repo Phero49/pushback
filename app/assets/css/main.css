@@ -1,0 +1,38 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme static {
+  --font-sans: 'Public Sans', sans-serif;
+
+  /* Custom Green Palette */
+  --color-green-50: #EFFDF5;
+  --color-green-100: #D9FBE8;
+  --color-green-200: #B3F5D1;
+  --color-green-300: #75EDAE;
+  --color-green-400: #00DC82;
+  --color-green-500: #00C16A;
+  --color-green-600: #00A155;
+  --color-green-700: #007F45;
+  --color-green-800: #016538;
+  --color-green-900: #0A5331;
+  --color-green-950: #052E16;
+
+  /* Override neutral colors for True Black (OLED) dark mode */
+  --color-neutral-900: #080808;
+  --color-neutral-950: #000000;
+}
+
+/* ... any other imports ... */
+
+.dark {
+  /* Set the main background to true black */
+  --ui-bg: black;
+  
+  /* Update muted/elevated backgrounds to be slightly lighter than black for contrast */
+  --ui-bg-muted: #111111;
+  --ui-bg-elevated: #1a1a1a;
+  
+  /* Update borders to be visible against the black background */
+  --ui-border: #333333;
+  --ui-border-muted: #222222;
+}
