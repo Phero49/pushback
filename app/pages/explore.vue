@@ -4,6 +4,10 @@ const tagFilter = computed(() => {
   const value = route.query.tag
   return typeof value === 'string' ? value : ''
 })
+const { recordTopic } = useRecentTopics()
+watch(tagFilter, (tag) => {
+  if (tag) recordTopic(tag)
+}, { immediate: true })
 const query = ref(tagFilter.value || '')
 const featuredTags = ['ai', 'ethics', 'politics', 'science', 'philosophy', 'economics', 'technology']
 

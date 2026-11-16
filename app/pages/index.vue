@@ -1,20 +1,101 @@
 <template>
-  <div class="flex justify-center">
-    <div class="max-w-[800px] w-full flex-1">
-  
-  <div  :key="value.id" class="mb-3" v-for="value in source">
-     <PostCard
-     
-     
-      :post="value"
-    />
-  </div>   
+  <div class="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:py-8">
+    <UCard v-if="!isLoggedIn" class="mb-6 border-primary/30 bg-primary/5">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-start gap-3">
+          <div class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+            <UIcon name="i-lucide-user-round-plus" class="size-5" />
+          </div>
+          <div>
+            <h2 class="font-semibold">
+              You're browsing as a guest
+            </h2>
+            <p class="mt-1 text-sm text-muted">
+              Sign in to follow people, subscribe to topics, and join the discussion.
+            </p>
+          </div>
+        </div>
+        <div class="flex shrink-0 gap-2 pl-[52px] sm:pl-0">
+          <UButton to="/login" color="neutral" variant="outline">
+            Log in
+          </UButton>
+          <UButton to="/signup">
+            Create account
+          </UButton>
+        </div>
+      </div>
+    </UCard>
+
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
+      <section class="min-w-0" aria-label="Recent posts">
+        <div class="mb-4">
+          <h1 class="text-xl font-bold">
+            Latest discussions
+          </h1>
+          <p class="mt-1 text-sm text-muted">
+            Ideas worth testing, from people worth hearing.
+          </p>
+        </div>
+        <div class="divide-y divide-default overflow-hidden rounded-2xl border border-default">
+          <PostCard
+            v-for="value in source"
+            :key="value.id"
+            :post="value"
+          />
+        </div>
+      </section>
+
+      <aside class="space-y-4">
+        <UCard>
+          <template #header>
+            <div class="flex items-center gap-2">
+              <UIcon name="i-lucide-history" class="size-4 text-primary" />
+              <h2 class="font-semibold">
+                Recently explored
+              </h2>
+            </div>
+          </template>
+
+          <div v-if="recentTopics.length" class="flex flex-wrap gap-2">
+            <NuxtLink
+              v-for="topic in recentTopics"
+              :key="topic"
+              :to="{ path: '/explore', query: { tag: topic } }"
+              class="rounded-full border border-default px-3 py-1.5 text-sm capitalize transition hover:border-primary/50 hover:text-primary"
+            >
+              #{{ topic }}
+            </NuxtLink>
+          </div>
+          <div v-else class="space-y-3">
+            <p class="text-sm leading-relaxed text-muted">
+              Topics you browse will show up here so you can pick up where you left off.
+            </p>
+            <UButton to="/topics" color="neutral" variant="outline" size="sm" block>
+              Explore topics
+            </UButton>
+          </div>
+        </UCard>
+
+        <UCard>
+          <h2 class="font-semibold">
+            Find your next discussion
+          </h2>
+          <p class="mt-1 text-sm text-muted">
+            Browse arguments by topic or search for a point of view.
+          </p>
+          <UButton to="/explore" icon="i-lucide-compass" color="neutral" variant="outline" size="sm" class="mt-4" block>
+            Explore posts
+          </UButton>
+        </UCard>
+      </aside>
     </div>
-  
   </div>
 </template>
 
 <script lang="ts" setup>
+const { isLoggedIn } = useAuth()
+const { recentTopics } = useRecentTopics()
+
 const source = ref([
   {
     id: '1',
@@ -60,9 +141,7 @@ const source = ref([
       avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80'
     },
     createdAt: '1 day ago',
-    about: `Discover the science behind the health benefits of dark chocolate and
-     how to incorporate it into your diet.For the master help is within lord, tapping dreaming and my feather doubting moment before angels. Meaninglittle guessing again whom maiden smiling, soul above shaven the me dreams my a streaming. Came implore ah flown no placid throws sitting. Sure followed this croaking i said. Muttered we tapping the wheeled shore when, thee god came sainted cried have burning. Door lenore my i leave. At till tis i morrow, the the he raven visiter, my the more tinkled censer the stately door sad hath. Window caught dared cushioned i in dreary. The nevermore of yore mystery the velvet the my.
-     `,
+    about: 'A look at the evidence behind dark chocolate claims, including potential benefits and limits.',
     tags: ['health', 'food', 'wellness'],
     provider: 'claude',
     pushbackCount: 4,

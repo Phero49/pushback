@@ -6,7 +6,8 @@ const { user, unread, isLoggedIn, logout } = useAuth()
 const links = computed<NavigationMenuItem[]>(() => [
   { label: 'Home', icon: 'i-lucide-house', to: '/' },
   { label: 'Explore', icon: 'i-lucide-compass', to: '/explore' },
-  { label: 'Topics', icon: 'i-lucide-tags', to: '/topics' }
+  { label: 'Topics', icon: 'i-lucide-tags', to: '/topics' },
+  { label: 'Following', icon: 'i-lucide-bookmark-check', to: '/following' }
 ])
 
 const userMenu = computed<DropdownMenuItem[][]>(() => [

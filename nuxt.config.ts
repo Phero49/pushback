@@ -11,6 +11,22 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  runtimeConfig: {
+    firebaseAdminProjectId: 'pushback-fb760',
+    public: {
+      authSessionEndpoint: '/api/auth/session',
+      firebase: {
+        apiKey: 'AIzaSyDqKLMgAxMlGr1_hM88uD1j_udxNjOivqE',
+        authDomain: 'pushback-fb760.firebaseapp.com',
+        projectId: 'pushback-fb760',
+        storageBucket: 'pushback-fb760.firebasestorage.app',
+        messagingSenderId: '708908759668',
+        appId: '1:708908759668:web:d660eb16984abf90562f21',
+        measurementId: 'G-2P7LD3ZVF7'
+      }
+    }
+  },
+
   routeRules: {
     '/': { prerender: true }
   },

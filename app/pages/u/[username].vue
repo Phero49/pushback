@@ -104,6 +104,7 @@ const profile = computed(() => {
 })
 
 const profilePosts = computed(() => posts.filter(post => post.author.username === username.value))
+const { isFollowingPerson, togglePerson } = useSubscriptions()
 
 useSeoMeta({ title: `${profile.value.name} (@${username}) · Pushback` })
 definePageMeta({ layout: 'default' })
@@ -126,7 +127,14 @@ definePageMeta({ layout: 'default' })
         </div>
 
         <div class="flex gap-2">
-          <UButton label="Follow" />
+          <UButton
+            :label="isFollowingPerson(profile.username) ? 'Following' : 'Follow'"
+            :icon="isFollowingPerson(profile.username) ? 'i-lucide-check' : 'i-lucide-user-plus'"
+            :color="isFollowingPerson(profile.username) ? 'neutral' : 'primary'"
+            :variant="isFollowingPerson(profile.username) ? 'outline' : 'solid'"
+            :aria-pressed="isFollowingPerson(profile.username)"
+            @click="togglePerson(profile.username)"
+          />
           <UButton color="neutral" variant="outline" label="Message" />
         </div>
       </div>

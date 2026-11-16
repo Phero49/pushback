@@ -10,6 +10,7 @@ const topics = [
   { name: 'Economics', description: 'Markets, incentives, inequality, and how systems create outcomes.', count: 51 },
   { name: 'Technology', description: 'Product decisions, engineering trade-offs, and what new tools change.', count: 110 }
 ]
+const { isSubscribedToTopic, toggleTopic } = useSubscriptions()
 </script>
 
 <template>
@@ -24,16 +25,18 @@ const topics = [
     </div>
 
     <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-      <NuxtLink
+      <article
         v-for="topic in topics"
         :key="topic.name"
-        :to="{ path: '/explore', query: { tag: topic.name.toLowerCase() } }"
-        class="rounded-2xl border border-default bg-elevated p-5 transition hover:border-primary/60 hover:bg-elevated/80"
+        class="rounded-2xl border border-default bg-elevated p-5 transition hover:border-primary/60"
       >
         <div class="flex items-center justify-between gap-2">
-          <h2 class="text-lg font-semibold">
+          <NuxtLink
+            :to="{ path: '/explore', query: { tag: topic.name.toLowerCase() } }"
+            class="text-lg font-semibold hover:text-primary"
+          >
             {{ topic.name }}
-          </h2>
+          </NuxtLink>
           <span class="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
             {{ topic.count }}
           </span>
@@ -41,7 +44,25 @@ const topics = [
         <p class="mt-3 text-sm leading-relaxed text-muted">
           {{ topic.description }}
         </p>
-      </NuxtLink>
+        <div class="mt-4 flex items-center justify-between gap-3">
+          <NuxtLink
+            :to="{ path: '/explore', query: { tag: topic.name.toLowerCase() } }"
+            class="text-sm text-primary hover:underline"
+          >
+            Browse posts
+          </NuxtLink>
+          <UButton
+            size="sm"
+            :color="isSubscribedToTopic(topic.name) ? 'primary' : 'neutral'"
+            :variant="isSubscribedToTopic(topic.name) ? 'soft' : 'outline'"
+            :icon="isSubscribedToTopic(topic.name) ? 'i-lucide-check' : 'i-lucide-plus'"
+            :aria-pressed="isSubscribedToTopic(topic.name)"
+            @click="toggleTopic(topic.name)"
+          >
+            {{ isSubscribedToTopic(topic.name) ? 'Subscribed' : 'Subscribe' }}
+          </UButton>
+        </div>
+      </article>
     </div>
   </div>
 </template>
